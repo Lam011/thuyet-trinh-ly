@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Tài liệu học tập tương tác Vật lí 10: nhật thực, nguyệt thực và thủy triều.">
+<title>Phòng học tương tác · Vật lí 10</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
+:root{color-scheme:dark;--bg:#080b16;--panel:#121529;--panel2:#191b35;--text:#f5f2ff;--muted:#b8b5cb;--line:#353052;--violet:#b99aff;--pink:#efb4ff;--good:#8de7c1;--bad:#ffb4c1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#292044 0,transparent 36%),var(--bg);color:var(--text);font:16px/1.7 'Be Vietnam Pro',Arial,sans-serif}.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(5vw,20px);background:#090b16eF;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}a{color:var(--pink);text-decoration:none}.brand{font-weight:800;letter-spacing:.08em}.top a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:.85rem}.wrap{width:min(1080px,90vw);margin:auto}.hero{padding:72px 0 42px}.eyebrow{color:var(--violet);font-weight:800;font-size:.75rem;letter-spacing:.16em}.hero h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1.08;letter-spacing:-.05em;margin:12px 0}.hero p{color:var(--muted);max-width:720px}.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 36px}.tabs button,.btn,.choice{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:13px;padding:11px 16px}.tabs button[aria-selected=true],.btn.primary{background:linear-gradient(120deg,#8e68c9,#5b478e);border-color:#b99aff}.lesson{display:none;padding:26px;background:linear-gradient(145deg,#17182d,#101322);border:1px solid var(--line);border-radius:24px;margin-bottom:24px}.lesson.active{display:block;animation:rise .45s ease both}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}h2{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.2;margin:4px 0 14px}h3{margin:8px 0}.muted{color:var(--muted)}.diagram{display:grid;grid-template-columns:repeat(3,1fr);align-items:center;gap:12px;margin:22px 0}.planet{padding:20px 8px;text-align:center;background:#24203d;border:1px solid #51416e;border-radius:16px;font-size:1.05rem}.planet b{display:block;font-size:2rem}.arrow{text-align:center;color:var(--violet);font-size:1.4rem}.callout{border-left:3px solid var(--violet);background:#b99aff12;padding:14px 17px;border-radius:0 12px 12px 0;margin:18px 0}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.choice{min-height:66px}.choice:hover,.tabs button:hover,.btn:hover{border-color:var(--violet);transform:translateY(-1px)}.feedback{min-height:52px;padding:12px 14px;background:#ffffff08;border-radius:12px;color:var(--muted)}.feedback.good{color:var(--good)}.feedback.bad{color:var(--bad)}.quiz-item{padding:18px 0;border-top:1px solid var(--line)}.quiz-item p{font-weight:700}.quiz-item .choices{grid-template-columns:1fr}.quiz-item .choice{text-align:left}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{transition:.2s}.score{font-size:1.1rem;font-weight:800;color:var(--pink)}footer{text-align:center;padding:38px 16px;color:#88839f;font-size:.8rem}@media(max-width:650px){.diagram{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}.choices{grid-template-columns:1fr}.lesson{padding:19px}.top{padding:12px 5vw}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">Φ VẬT LÍ 10 · PHÒNG HỌC</div><a href="index.html">← Về bài thuyết trình</a></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">TÀI LIỆU TƯƠNG TÁC · CHUYÊN ĐỀ 2</div><h1>Tự khám phá<br><span style="color:var(--pink)">Nhật thực · Nguyệt thực · Thủy triều</span></h1><p>Không chỉ đọc kiến thức: hãy tự sắp xếp thiên thể, dự đoán hiện tượng và làm bài kiểm tra để xem mình đã nắm được đến đâu.</p></section>
+<nav class="tabs" aria-label="Chọn nội dung"><button aria-selected="true" data-tab="eclipse">01 · Nhật thực & nguyệt thực</button><button aria-selected="false" data-tab="tide">02 · Thủy triều</button><button aria-selected="false" data-tab="check">03 · Kiểm tra</button></nav>
+<section class="lesson active" id="eclipse">
+<div class="eyebrow">MÔ PHỎNG SẮP XẾP</div><h2>Thiên thể nào nằm ở giữa?</h2><p class="muted">Chọn một sơ đồ. Đọc phản hồi để hiểu vì sao hiện tượng xảy ra.</p>
+<div class="choices">
+<button class="choice" data-eclipse="solar">☀ Mặt Trời → 🌙 Mặt Trăng → 🌍 Trái Đất</button>
+<button class="choice" data-eclipse="lunar">☀ Mặt Trời → 🌍 Trái Đất → 🌙 Mặt Trăng</button>
+<button class="choice" data-eclipse="other">🌍 Trái Đất → ☀ Mặt Trời → 🌙 Mặt Trăng</button>
+</div><div class="feedback" id="eclipseFeedback" aria-live="polite">Chọn sơ đồ để xem hiện tượng tương ứng.</div>
+<div class="callout"><b>Ghi nhớ:</b> Nhật thực: Mặt Trăng nằm giữa. Nguyệt thực: Trái Đất nằm giữa. Các hiện tượng chỉ quan sát được khi vị trí và điều kiện quỹ đạo phù hợp.</div>
+</section>
+<section class="lesson" id="tide">
+<div class="eyebrow">DỰ ĐOÁN VÀ GIẢI THÍCH</div><h2>Triều cường hay triều kém?</h2><p class="muted">Chọn cách sắp xếp gần đúng của Mặt Trời, Trái Đất và Mặt Trăng.</p>
+<div class="diagram"><div class="planet"><b>☀</b>Mặt Trời</div><div class="planet"><b>🌍</b>Trái Đất</div><div class="planet"><b>🌙</b>Mặt Trăng</div></div>
+<div class="choices"><button class="choice" data-tide="spring">Gần thẳng hàng</button><button class="choice" data-tide="neap">Góc gần vuông</button><button class="choice" data-tide="unknown">Không xác định</button></div>
+<div class="feedback" id="tideFeedback" aria-live="polite">Hãy chọn một phương án để dự đoán biên độ thủy triều.</div>
+<div class="callout"><b>Lưu ý:</b> Đây là mô hình khái quát. Mực nước thực tế còn chịu ảnh hưởng của hình dạng bờ biển, độ sâu đáy biển và điều kiện địa phương.</div>
+</section>
+<section class="lesson" id="check">
+<div class="eyebrow">TỰ ĐÁNH GIÁ</div><h2>Kiểm tra nhanh 5 câu</h2><p class="muted">Chọn một đáp án cho mỗi câu, sau đó bấm chấm điểm.</p>
+<div id="questions"></div><div class="actions"><button class="btn primary" id="grade">Chấm điểm</button><button class="btn" id="reset">Làm lại</button></div><p class="score" id="score" aria-live="polite"></p>
+</section>
+</main>
+<footer>VẬT LÍ 10 · Học bằng cách dự đoán, quan sát và tự kiểm tra</footer>
+<script>
+const tabs=[...document.querySelectorAll('[data-tab]')],lessons=[...document.querySelectorAll('.lesson')];
+tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.setAttribute('aria-selected',String(x===t)));lessons.forEach(x=>x.classList.toggle('active',x.id===t.dataset.tab));}));
+const ef=document.getElementById('eclipseFeedback');
+document.querySelectorAll('[data-eclipse]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.eclipse;ef.className='feedback '+(v==='other'?'bad':'good');ef.textContent=v==='solar'?'Đúng: Nhật thực có thể xảy ra. Mặt Trăng nằm giữa Mặt Trời và Trái Đất, bóng Mặt Trăng có thể rơi lên một phần Trái Đất.':v==='lunar'?'Đúng: Nguyệt thực có thể xảy ra. Trái Đất nằm giữa Mặt Trời và Mặt Trăng, Mặt Trăng đi vào vùng bóng của Trái Đất.':'Chưa đúng với hai hiện tượng thực. Hãy nhớ: Mặt Trời là nguồn sáng; cần xét vị trí của Mặt Trăng và Trái Đất.';}));
+const tf=document.getElementById('tideFeedback');
+document.querySelectorAll('[data-tide]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.tide;tf.className='feedback '+(v==='unknown'?'bad':'good');tf.textContent=v==='spring'?'Chính xác: khi ba thiên thể gần thẳng hàng, biên độ thủy triều thường lớn hơn — gọi là triều cường.':v==='neap'?'Chính xác: khi hướng Mặt Trời và Mặt Trăng tạo góc gần vuông nhìn từ Trái Đất, biên độ thường nhỏ hơn — gọi là triều kém.':'Chưa đúng. Hai cách sắp xếp đặc trưng giúp phân biệt triều cường và triều kém.';}));
+const data=[
+['Khi Mặt Trăng nằm giữa Mặt Trời và Trái Đất, hiện tượng nào có thể xảy ra?',['Nhật thực','Nguyệt thực','Triều kém'],0,'Nhật thực xảy ra khi Mặt Trăng nằm giữa Mặt Trời và Trái Đất.'],
+['Khi Trái Đất nằm giữa Mặt Trời và Mặt Trăng, hiện tượng nào có thể xảy ra?',['Nhật thực','Nguyệt thực','Triều cường'],1,'Nguyệt thực xảy ra khi Mặt Trăng đi vào vùng bóng của Trái Đất.'],
+['Hiện tượng nào liên quan đến lực hấp dẫn của Mặt Trăng và Mặt Trời?',['Chỉ nhật thực','Chỉ nguyệt thực','Thủy triều'],2,'Lực hấp dẫn của Mặt Trăng và Mặt Trời góp phần tạo nên thủy triều.'],
+['Triều cường thường xuất hiện khi ba thiên thể ở vị trí nào?',['Gần thẳng hàng','Góc gần vuông','Không liên quan vị trí'],0,'Khi gần thẳng hàng, tác động tạo triều kết hợp làm biên độ lớn hơn.'],
+['Vì sao không phải tháng nào cũng có nhật thực hoặc nguyệt thực?',['Mặt Trăng không phát sáng','Quỹ đạo Mặt Trăng nghiêng so với mặt phẳng quỹ đạo Trái Đất','Trái Đất ngừng quay'],1,'Mặt phẳng quỹ đạo Mặt Trăng nghiêng nên không phải tháng nào ba thiên thể cũng thẳng hàng phù hợp.']
+];
+const qbox=document.getElementById('questions');
+function renderQuestions(){qbox.innerHTML='';data.forEach((q,i)=>{const div=document.createElement('div');div.className='quiz-item';div.innerHTML='<p>Câu '+(i+1)+'. '+q[0]+'</p><div class="choices">'+q[1].map((a,j)=>'<button class="choice" type="button" data-q="'+i+'" data-a="'+j+'">'+String.fromCharCode(65+j)+'. '+a+'</button>').join('')+'</div><div class="feedback" id="explain'+i+'">Chưa chọn đáp án.</div>';qbox.appendChild(div);});qbox.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{qbox.querySelectorAll('[data-q="'+b.dataset.q+'"]').forEach(x=>x.style.borderColor='');b.style.borderColor='var(--violet)';b.parentElement.dataset.selected=b.dataset.a;document.getElementById('explain'+b.dataset.q).textContent='Đã ghi nhận lựa chọn. Bấm “Chấm điểm” để xem giải thích.';}));}
+renderQuestions();
+document.getElementById('grade').addEventListener('click',()=>{let score=0;data.forEach((q,i)=>{const group=qbox.querySelector('[data-q="'+i+'"]').parentElement;const selected=Number(group.dataset.selected);const box=document.getElementById('explain'+i);if(selected===q[2])score++;box.className='feedback '+(selected===q[2]?'good':'bad');box.textContent=(selected===q[2]?'✓ Đúng. ':'✗ Chưa đúng. ')+q[3];});document.getElementById('score').textContent='Kết quả: '+score+'/5 câu đúng.';});
+document.getElementById('reset').addEventListener('click',()=>{renderQuestions();document.getElementById('score').textContent='';});
+</script>
+</body></html>
