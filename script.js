@@ -208,7 +208,7 @@ if(startPresentation)startPresentation.addEventListener('click',()=>showSlide(1)
 
   // Helpful shortcut hint.
   document.addEventListener('keydown',e=>{
-    if(e.key.toLowerCase()==='f' && !e.ctrlKey && !e.metaKey && !e.altKey){
+    if(e.key.toLowerCase()==='f' && !e.ctrlKey && !e.metaKey && !e.altKey && !document.body.classList.contains('cinema-showreel')){
       if(document.activeElement?.matches('input,textarea,button')) return;
       focusBtn?.click();
     }
