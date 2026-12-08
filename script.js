@@ -218,3 +218,62 @@ if(startPresentation)startPresentation.addEventListener('click',()=>showSlide(1)
     }
   });
 })();
+
+
+/* Cinematic showreel HUD: slide counter, elapsed time, navigation and fullscreen */
+(function cinematicShowreel(){
+  if(document.querySelector('.cinema-hud')) return;
+  document.body.classList.add('cinema-showreel');
+  const hud=document.createElement('div');
+  hud.className='cinema-hud';
+  hud.innerHTML='<div class="cinema-brand"><span class="cinema-mark">Φ</span><span>VẬT LÍ HỌC</span><span class="cinema-meta">/ SHOWREEL PRESENTATION</span></div><div class="cinema-hud-right"><span class="cinema-meta">1920 × 1080 · PHYSICS SERIES</span><span class="cinema-counter" id="cinemaCounter">01 <span>/ 01</span></span></div>';
+  const bottom=document.createElement('div');
+  bottom.className='cinema-bottom';
+  bottom.innerHTML='<div class="cinema-time" id="cinemaTime">00:00:00:00</div><div class="cinema-controls"><button type="button" id="cinemaPrev">← PREV</button><button type="button" class="cinema-next" id="cinemaNext">NEXT →</button><button type="button" id="cinemaFullscreen">FULLSCREEN (F)</button></div><div class="cinema-hint">← → TO NAVIGATE &nbsp; · &nbsp; ESC TO EXIT</div>';
+  const track=document.createElement('div');
+  track.className='cinema-track';
+  track.innerHTML='<span id="cinemaProgress"></span>';
+  document.body.append(hud,bottom,track);
+
+  const counter=document.getElementById('cinemaCounter');
+  const progressBar=document.getElementById('cinemaProgress');
+  const time=document.getElementById('cinemaTime');
+  const prev=document.getElementById('cinemaPrev');
+  const next=document.getElementById('cinemaNext');
+  const full=document.getElementById('cinemaFullscreen');
+  const started=performance.now();
+  const total=Array.isArray(slides)?slides.length:document.querySelectorAll('main .slide').length;
+  const pad=n=>String(n).padStart(2,'0');
+  function refresh(){
+    const active=Array.isArray(slides)?slides[currentSlide]:document.querySelector('main .slide.active-slide');
+    const index=Array.isArray(slides)?currentSlide:Math.max(0,[...document.querySelectorAll('main .slide')].indexOf(active));
+    counter.innerHTML=pad(index+1)+' <span>/ '+pad(total)+'</span>';
+    progressBar.style.width=((index+1)/Math.max(total,1)*100)+'%';
+    prev.disabled=index<=0; next.disabled=index>=total-1;
+  }
+  const originalShowSlide=window.showSlide;
+  if(typeof originalShowSlide==='function'){
+    window.showSlide=function(index){originalShowSlide(index);refresh();};
+  }
+  prev.addEventListener('click',()=>window.showSlide?.(currentSlide-1));
+  next.addEventListener('click',()=>window.showSlide?.(currentSlide+1));
+  full.addEventListener('click',async()=>{
+    try{if(!document.fullscreenElement) await document.documentElement.requestFullscreen(); else await document.exitFullscreen();}
+    catch(error){full.textContent='FULLSCREEN UNAVAILABLE';}
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.key.toLowerCase()==='f' && !event.ctrlKey && !event.metaKey && !event.altKey && !event.target?.matches('input,textarea,button')){
+      event.preventDefault();
+      full.click();
+    }
+  });
+  function tick(now){
+    const elapsed=Math.max(0,Math.floor((now-started)/1000));
+    const hours=Math.floor(elapsed/3600),minutes=Math.floor((elapsed%3600)/60),seconds=elapsed%60;
+    const frames=Math.floor(((now-started)%1000)*.06);
+    time.textContent=pad(hours)+':'+pad(minutes)+':'+pad(seconds)+':'+pad(frames);
+    requestAnimationFrame(tick);
+  }
+  refresh();
+  requestAnimationFrame(tick);
+})();
