@@ -211,3 +211,22 @@ body.cinema-showreel .hero.slide.active-slide.transition-replay .orbit-scene{ani
 body.cinema-showreel .cinema-mark{box-shadow:0 0 18px rgba(194,166,255,.22),inset 0 0 12px rgba(194,166,255,.12)}
 body.cinema-showreel .cinema-controls button:focus-visible{outline:2px solid #d6c4ff;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){body.cinema-showreel .slide.active-slide.transition-replay:after,body.cinema-showreel .slide.active-slide.transition-replay *,body.cinema-showreel .hero.slide.active-slide.transition-replay .orbit-scene{animation:none!important}}
+
+
+/* SPATIAL CINEMATIC ART DIRECTION — inspired by immersive 3D web experiences */
+:root{--scene-x:0px;--scene-y:0px}
+body.cinema-showreel .slide.active-slide{background-image:radial-gradient(ellipse at calc(78% + var(--scene-x)) calc(18% + var(--scene-y)),rgba(116,75,173,.18),transparent 34%),radial-gradient(ellipse at calc(12% - var(--scene-x)) calc(82% - var(--scene-y)),rgba(62,43,105,.16),transparent 36%),linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:auto,auto,64px 64px,64px 64px;background-position:center,center,center,center}
+body.cinema-showreel .slide.active-slide:before{content:"";position:absolute;z-index:0;pointer-events:none;inset:9% 4%;border:1px solid rgba(194,166,255,.075);border-radius:2px;transform:translate3d(calc(var(--scene-x)*-.22),calc(var(--scene-y)*-.22),0);transition:transform .35s ease}
+body.cinema-showreel .slide.active-slide>*{position:relative;z-index:1}
+body.cinema-showreel .hero.slide.active-slide .orbit-scene{transform:translate3d(var(--scene-x),var(--scene-y),0);transition:transform .28s ease-out}
+body.cinema-showreel .hero.slide.active-slide .orbit-scene:after{content:"";position:absolute;width:88%;aspect-ratio:1;border:1px solid rgba(190,158,255,.14);border-radius:50%;transform:rotateX(68deg) rotateZ(-18deg);box-shadow:0 0 55px rgba(120,79,180,.10),inset 0 0 35px rgba(120,79,180,.08);pointer-events:none;animation:spatialRing 16s linear infinite}
+@keyframes spatialRing{to{transform:rotateX(68deg) rotateZ(342deg)}}
+body.cinema-showreel .section .card{transform:perspective(1100px) translate3d(calc(var(--scene-x)*.12),calc(var(--scene-y)*.12),0) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));backface-visibility:hidden;box-shadow:0 24px 70px rgba(0,0,0,.27),inset 0 1px rgba(255,255,255,.035)}
+body.cinema-showreel .section .card:hover{box-shadow:0 30px 80px rgba(0,0,0,.38),0 0 28px rgba(160,119,220,.10),inset 0 1px rgba(255,255,255,.07)}
+.spatial-index{position:absolute!important;right:clamp(24px,4vw,72px);top:clamp(88px,11vh,130px);z-index:2!important;color:rgba(204,185,230,.42);font-size:.56rem;font-weight:800;letter-spacing:.2em;pointer-events:none}
+body.cinema-showreel .hero.slide.active-slide .hero-copy{transform:translate3d(calc(var(--scene-x)*-.18),calc(var(--scene-y)*-.18),0);transition:transform .3s ease-out}
+body.cinema-showreel .cinema-hud{box-shadow:0 8px 40px rgba(0,0,0,.18)}
+body.cinema-showreel .cinema-controls .cinema-next{box-shadow:0 0 24px rgba(184,142,255,.16)}
+body.motion-off .spatial-index{display:none}
+@media(max-width:700px){.spatial-index{top:72px;right:16px;font-size:.48rem}body.cinema-showreel .slide.active-slide:before{inset:7% 3%}}
+@media(prefers-reduced-motion:reduce){body.cinema-showreel .hero.slide.active-slide .orbit-scene:after{animation:none!important}body.cinema-showreel .slide.active-slide:before,body.cinema-showreel .section .card,body.cinema-showreel .hero.slide.active-slide .hero-copy{transition:none!important;transform:none!important}}
