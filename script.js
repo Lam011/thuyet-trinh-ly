@@ -277,3 +277,30 @@ if(startPresentation)startPresentation.addEventListener('click',()=>showSlide(1)
   refresh();
   requestAnimationFrame(tick);
 })();
+
+
+/* MakeMePulse-inspired spatial layer: pointer parallax and cinematic depth */
+(function spatialCinematicLayer(){
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const slidesNow=[...document.querySelectorAll('main .slide')];
+  if(!slidesNow.length)return;
+  document.addEventListener('pointermove',event=>{
+    if(reduce || document.body.classList.contains('motion-off') || event.pointerType==='touch')return;
+    const x=(event.clientX/window.innerWidth-.5)*2;
+    const y=(event.clientY/window.innerHeight-.5)*2;
+    document.documentElement.style.setProperty('--scene-x',(x*10).toFixed(2)+'px');
+    document.documentElement.style.setProperty('--scene-y',(y*8).toFixed(2)+'px');
+  },{passive:true});
+  document.addEventListener('pointerleave',()=>{
+    document.documentElement.style.setProperty('--scene-x','0px');
+    document.documentElement.style.setProperty('--scene-y','0px');
+  });
+  slidesNow.forEach(slide=>{
+    if(slide.querySelector('.spatial-index'))return;
+    const marker=document.createElement('span');
+    marker.className='spatial-index';
+    marker.setAttribute('aria-hidden','true');
+    marker.textContent='FIELD NOTES  /  '+String(slidesNow.indexOf(slide)+1).padStart(2,'0');
+    slide.appendChild(marker);
+  });
+})();
