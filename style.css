@@ -230,3 +230,33 @@ body.cinema-showreel .cinema-controls .cinema-next{box-shadow:0 0 24px rgba(184,
 body.motion-off .spatial-index{display:none}
 @media(max-width:700px){.spatial-index{top:72px;right:16px;font-size:.48rem}body.cinema-showreel .slide.active-slide:before{inset:7% 3%}}
 @media(prefers-reduced-motion:reduce){body.cinema-showreel .hero.slide.active-slide .orbit-scene:after{animation:none!important}body.cinema-showreel .slide.active-slide:before,body.cinema-showreel .section .card,body.cinema-showreel .hero.slide.active-slide .hero-copy{transition:none!important;transform:none!important}}
+
+
+/* CINEMATIC TIME CODE + FILM ATMOSPHERE */
+.cinema-time{display:flex;align-items:center;gap:1px;min-width:118px;position:relative;padding:8px 10px 8px 0;color:#d8c8f3;text-shadow:0 0 14px rgba(190,155,255,.35);font-variant-numeric:tabular-nums}
+.cinema-time:before{content:"REC";font-size:.52rem;letter-spacing:.18em;color:#d69bff;margin-right:10px;animation:recBlink 1.6s steps(2,end) infinite}
+.cinema-time:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,rgba(194,166,255,.7),transparent);transform-origin:left;animation:timeUnderline 4s ease-in-out infinite}
+.time-digit{display:inline-block;min-width:.58em;text-align:center;animation:timeDigitIn .16s cubic-bezier(.2,.8,.2,1) both}
+.time-separator{display:inline-block;padding:0 1px;color:#9a7ac5;animation:separatorPulse 1s ease-in-out infinite}
+@keyframes timeDigitIn{from{opacity:.25;transform:translateY(5px);filter:blur(2px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes separatorPulse{50%{opacity:.38}}
+@keyframes recBlink{50%{opacity:.35}}
+@keyframes timeUnderline{0%,100%{transform:scaleX(.28);opacity:.45}50%{transform:scaleX(1);opacity:1}}
+body.cinema-showreel:after{content:"";position:fixed;inset:0;z-index:24;pointer-events:none;background:radial-gradient(ellipse at center,transparent 48%,rgba(0,0,0,.24) 100%),repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0,rgba(255,255,255,.012) 1px,transparent 1px,transparent 4px);opacity:.58}
+body.cinema-showreel:before{content:"";position:fixed;z-index:23;pointer-events:none;left:-30%;top:-40%;width:65vw;height:180vh;background:linear-gradient(90deg,transparent,rgba(184,145,255,.035),rgba(255,255,255,.045),transparent);transform:rotate(18deg);animation:ambientBeam 18s ease-in-out infinite}
+@keyframes ambientBeam{0%,100%{left:-42%;opacity:0}18%{opacity:1}55%{left:92%;opacity:.8}72%{opacity:0}}
+body.cinema-showreel .cinema-hud{animation:hudDrop .85s cubic-bezier(.2,.8,.2,1) both}
+body.cinema-showreel .cinema-bottom{animation:hudRise .85s .12s cubic-bezier(.2,.8,.2,1) both}
+body.cinema-showreel .cinema-track span{position:relative;overflow:hidden}
+body.cinema-showreel .cinema-track span:after{content:"";position:absolute;inset:0;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);animation:progressGlint 2.8s linear infinite}
+@keyframes hudDrop{from{opacity:0;transform:translateY(-16px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes hudRise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes progressGlint{from{left:-40%}to{left:110%}}
+body.cinema-showreel .slide.active-slide.transition-replay{animation:sceneFocus .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sceneFocus{from{filter:brightness(.68) saturate(.72);transform:scale(1.012)}to{filter:brightness(1) saturate(1);transform:scale(1)}}
+body.cinema-showreel .slide.active-slide .section-head h2,body.cinema-showreel .hero h1{text-shadow:0 8px 36px rgba(156,113,220,.14)}
+body.cinema-showreel .section .card{position:relative;overflow:hidden}
+body.cinema-showreel .section .card:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 25%,rgba(208,185,255,.075) 48%,transparent 68%);transform:translateX(-130%);transition:transform .8s ease}
+body.cinema-showreel .section .card:hover:after{transform:translateX(130%)}
+@media(max-width:700px){.cinema-time{display:flex;min-width:0;font-size:.58rem;padding:3px 0}.cinema-time:before{margin-right:6px;font-size:.46rem}}
+@media(prefers-reduced-motion:reduce){.cinema-time:before,.cinema-time:after,.time-digit,.time-separator,body.cinema-showreel:before,.cinema-track span:after{animation:none!important}body.cinema-showreel .cinema-hud,body.cinema-showreel .cinema-bottom,body.cinema-showreel .slide.active-slide.transition-replay{animation:none!important}body.cinema-showreel:after{opacity:.2}}
