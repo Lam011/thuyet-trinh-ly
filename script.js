@@ -267,11 +267,18 @@ if(startPresentation)startPresentation.addEventListener('click',()=>showSlide(1)
       full.click();
     }
   });
+  let lastTimecode='';
   function tick(now){
-    const elapsed=Math.max(0,Math.floor((now-started)/1000));
+    const elapsedMs=Math.max(0,now-started);
+    const elapsed=Math.floor(elapsedMs/1000);
     const hours=Math.floor(elapsed/3600),minutes=Math.floor((elapsed%3600)/60),seconds=elapsed%60;
-    const frames=Math.floor(((now-started)%1000)*.06);
-    time.textContent=pad(hours)+':'+pad(minutes)+':'+pad(seconds)+':'+pad(frames);
+    const frames=Math.floor((elapsedMs%1000)*.024);
+    const value=pad(hours)+':'+pad(minutes)+':'+pad(seconds)+':'+pad(frames);
+    if(value!==lastTimecode){
+      time.innerHTML=[...value].map(char=>char===':'?'<span class="time-separator">:</span>:'<span class="time-digit">'+char+'</span>').join('');
+      time.setAttribute('aria-label','Thời gian trình chiếu '+pad(hours)+' giờ '+pad(minutes)+' phút '+pad(seconds)+' giây');
+      lastTimecode=value;
+    }
     requestAnimationFrame(tick);
   }
   refresh();
