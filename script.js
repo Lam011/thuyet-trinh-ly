@@ -110,6 +110,14 @@ const style=document.createElement('style');style.textContent=`.interactive-lab,
 .show{opacity:1!important;transform:none!important}.quiz .answers button,.lab-options button,.predict-options button,.info-toggle{transition:transform .2s ease,border-color .2s ease,background .2s ease}.quiz .answers button:hover,.lab-options button:hover,.predict-options button:hover,.info-toggle:hover{transform:translateY(-2px)}.picked-correct{border-color:#66d9ff!important;box-shadow:0 0 0 2px rgba(102,217,255,.18) inset}.picked-wrong{border-color:#ffb36b!important;box-shadow:0 0 0 2px rgba(255,179,107,.15) inset}.quiz-score{margin-bottom:18px}.interactive-lab,.predict-game,.extra-info{margin-top:18px}.lab-kicker{font-size:.72rem;letter-spacing:.16em;font-weight:800;opacity:.7;margin-bottom:8px}.lab-options,.predict-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.lab-options button,.predict-options button{min-height:52px;border:1px solid rgba(102,217,255,.28);border-radius:12px;background:rgba(255,255,255,.04);color:inherit;padding:10px 12px;cursor:pointer;font:inherit}.lab-result,.predict-result{margin:12px 0 0;font-weight:700;min-height:1.4em}.diagram-card,#trieu-cuong-trieu-kem .card{cursor:pointer}.diagram-active{outline:2px solid rgba(102,217,255,.45);outline-offset:2px}.info-toggle{width:100%;text-align:left;border:1px solid rgba(102,217,255,.28);border-radius:12px;background:rgba(255,255,255,.04);color:inherit;padding:13px 15px;cursor:pointer;font:inherit;font-weight:800}.info-body{max-height:0;overflow:hidden;transition:max-height .35s ease}.info-body p{margin:10px 4px}.extra-info.open .info-toggle{border-color:rgba(102,217,255,.55)}@media(max-width:720px){.lab-options,.predict-options{grid-template-columns:1fr}}
 `;document.head.appendChild(style);
 
+/* Keep slide labels in the same order as the actual presentation. */
+document.querySelectorAll('main .slide:not(.hero):not(.closing)').forEach((slide,index)=>{
+  const number=slide.querySelector('.section-head > span');
+  if(number) number.textContent=String(index+1).padStart(2,'0');
+});
+const closingLabel=document.querySelector('#ket-luan .eyebrow');
+if(closingLabel) closingLabel.textContent='17 · KẾT LUẬN';
+
 /* PowerPoint-style slide navigation */
 const slides=Array.from(document.querySelectorAll('main .slide'));const fullscreenBtn=document.getElementById('fullscreenBtn');const startPresentation=document.getElementById('startPresentation');let currentSlide=Math.max(0,slides.findIndex(s=>s.classList.contains('active-slide')));
 function spawnTransitionParticles(slide){
@@ -133,17 +141,36 @@ function spawnTransitionParticles(slide){
   slide.appendChild(layer);
   window.setTimeout(()=>layer.remove(),1500);
 }
-// Interactive elements appear 5 seconds after their slide becomes active.
+// Interactive elements appear shortly after the slide transition.
 let interactiveRevealTimer=null;
-let closingAutoQuizTimer=null;
 function revealSlideInteractives(slide){
   window.clearTimeout(interactiveRevealTimer);
   slide.querySelectorAll('.interactive-lab,.predict-game,.extra-info,.diagram-card,#trieu-cuong-trieu-kem .card').forEach(el=>el.classList.remove('interactive-ready'));
   interactiveRevealTimer=window.setTimeout(()=>{
     slide.querySelectorAll('.interactive-lab,.predict-game,.extra-info,.diagram-card,#trieu-cuong-trieu-kem .card').forEach(el=>el.classList.add('interactive-ready'));
-  },5000);
+  },450);
 }
-function showSlide(index){window.clearTimeout(closingAutoQuizTimer);const previousSlide=currentSlide;const nextIndex=Math.max(0,Math.min(index,slides.length-1));const slideDirection=nextIndex>=previousSlide?'next':'previous';currentSlide=nextIndex;slides.forEach((slide,i)=>{slide.classList.toggle('active-slide',i===currentSlide);slide.dataset.transitionDirection=slideDirection;slide.setAttribute('aria-hidden',i===currentSlide?'false':'true');if(i===currentSlide){slide.scrollTop=0;slide.classList.remove('transition-replay');void slide.offsetWidth;slide.classList.add('transition-replay');spawnTransitionParticles(slide);revealSlideInteractives(slide)}});progress.style.width=((currentSlide+1)/slides.length*100)+'%';history.replaceState(null,'','#'+(slides[currentSlide].id||('slide-'+(currentSlide+1))));if(slides[currentSlide].id==='ket-luan'){closingAutoQuizTimer=window.setTimeout(()=>{const quizIndex=slides.findIndex(s=>s.id==='quiz');if(quizIndex>=0&&currentSlide===slides.length-1)showSlide(quizIndex)},5000)}}
+function showSlide(index){
+  const nextIndex=Math.max(0,Math.min(index,slides.length-1));
+  const slideDirection=nextIndex>=currentSlide?'next':'previous';
+  currentSlide=nextIndex;
+  slides.forEach((slide,i)=>{
+    const active=i===currentSlide;
+    slide.classList.toggle('active-slide',active);
+    slide.dataset.transitionDirection=slideDirection;
+    slide.setAttribute('aria-hidden',active?'false':'true');
+    if(active){
+      slide.scrollTop=0;
+      slide.classList.remove('transition-replay');
+      void slide.offsetWidth;
+      slide.classList.add('transition-replay');
+      spawnTransitionParticles(slide);
+      revealSlideInteractives(slide);
+    }
+  });
+  progress.style.width=((currentSlide+1)/slides.length*100)+'%';
+  history.replaceState(null,'','#'+(slides[currentSlide].id||('slide-'+(currentSlide+1))));
+}
 window.showSlide=showSlide; // Cho các nút PREV/NEXT gọi được hàm chuyển slide.
 if(startPresentation)startPresentation.addEventListener('click',()=>showSlide(1));document.addEventListener('keydown',event=>{const target=event.target;const isTyping=target?.matches('input,textarea,select,[contenteditable="true"]');const isButton=target?.matches('button,a');if(event.key==='Enter'&&!isTyping&&!isButton){event.preventDefault();showSlide(currentSlide+1)}if(['ArrowRight','PageDown'].includes(event.key)){event.preventDefault();showSlide(currentSlide+1)}if(['ArrowLeft','PageUp'].includes(event.key)){event.preventDefault();showSlide(currentSlide-1)}if(event.key==='Home')showSlide(0);if(event.key==='End')showSlide(slides.length-1)});if(fullscreenBtn)fullscreenBtn.addEventListener('click',async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch(e){fullscreenBtn.textContent='Toàn màn hình không khả dụng'}});const hashId=decodeURIComponent(location.hash.slice(1));const hashIndex=slides.findIndex(slide=>slide.id===hashId);if(hashIndex>=0)currentSlide=hashIndex;showSlide(currentSlide);
 

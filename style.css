@@ -260,3 +260,43 @@ body.cinema-showreel .section .card:after{content:"";position:absolute;inset:0;p
 body.cinema-showreel .section .card:hover:after{transform:translateX(130%)}
 @media(max-width:700px){.cinema-time{display:flex;min-width:0;font-size:.58rem;padding:3px 0}.cinema-time:before{margin-right:6px;font-size:.46rem}}
 @media(prefers-reduced-motion:reduce){.cinema-time:before,.cinema-time:after,.time-digit,.time-separator,body.cinema-showreel:before,.cinema-track span:after{animation:none!important}body.cinema-showreel .cinema-hud,body.cinema-showreel .cinema-bottom,body.cinema-showreel .slide.active-slide.transition-replay{animation:none!important}body.cinema-showreel:after{opacity:.2}}
+
+
+/* Presentation polish: clearer hierarchy, stronger contrast and accessible controls */
+:root{--accent:#8bdfff;--accent2:#b49cff;--panel-glass:rgba(14,27,47,.78)}
+body.cinema-showreel .section{padding-top:clamp(88px,10vh,128px);padding-bottom:clamp(90px,10vh,128px)}
+body.cinema-showreel .section-head{max-width:1180px;margin-left:auto;margin-right:auto;gap:clamp(20px,4vw,56px)}
+body.cinema-showreel .section-head>span{font-size:clamp(2.8rem,6vw,5.8rem);font-weight:800;line-height:1;color:rgba(139,223,255,.22);letter-spacing:-.07em}
+body.cinema-showreel .section-head h2{font-size:clamp(2rem,4.4vw,4.1rem);line-height:1.12;letter-spacing:-.045em;max-width:1000px}
+body.cinema-showreel .slide-subtitle{font-size:clamp(1rem,1.4vw,1.2rem);max-width:760px;color:#c0cee0}
+body.cinema-showreel .section .card{border-color:rgba(164,190,225,.16);background:linear-gradient(145deg,rgba(18,37,62,.9),rgba(9,20,35,.88));box-shadow:0 20px 55px rgba(0,0,0,.2)}
+body.cinema-showreel .section .card h3{font-size:clamp(1.12rem,1.55vw,1.42rem);letter-spacing:-.02em}
+body.cinema-showreel .section .card p{font-size:clamp(.96rem,1.15vw,1.08rem);line-height:1.8;color:#c5d1e0}
+body.cinema-showreel .fact{border-left:3px solid var(--accent);background:linear-gradient(100deg,rgba(102,217,255,.10),rgba(157,140,255,.055));border-radius:0 14px 14px 0;padding:16px 20px}
+body.cinema-showreel button,.btn{font-family:inherit}
+body.cinema-showreel button:focus-visible,body.cinema-showreel a:focus-visible,[role="button"]:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+body.cinema-showreel .cinema-controls button{min-height:42px;padding:0 16px}
+body.cinema-showreel .cinema-controls button:disabled{opacity:.34;cursor:not-allowed}
+body.cinema-showreel .cinema-next{box-shadow:0 8px 28px rgba(139,223,255,.18)}
+body.cinema-showreel .table-wrap{overflow-x:auto;border:1px solid rgba(164,190,225,.16);border-radius:18px}
+body.cinema-showreel table{min-width:620px}
+body.cinema-showreel th{color:#9ee7ff;background:rgba(102,217,255,.08)}
+body.cinema-showreel td,body.cinema-showreel th{padding:16px 18px}
+body.cinema-showreel .quiz .answers button{min-height:48px;border:1px solid rgba(164,190,225,.2);border-radius:12px;background:rgba(255,255,255,.045);color:var(--text);padding:10px 14px;cursor:pointer}
+body.cinema-showreel .quiz .answers button:hover{border-color:var(--accent);background:rgba(102,217,255,.09)}
+body.cinema-showreel .quiz .result,body.cinema-showreel .lab-result,body.cinema-showreel .predict-result{font-size:1rem;line-height:1.65}
+body.cinema-showreel .sources a{color:#9ee7ff;text-decoration-thickness:1px;text-underline-offset:4px}
+@media(max-width:760px){
+  body.cinema-showreel .section{padding:92px 22px 112px}
+  body.cinema-showreel .section-head{gap:16px}
+  body.cinema-showreel .section-head>span{font-size:2.6rem}
+  body.cinema-showreel .section-head h2{font-size:clamp(1.8rem,8vw,2.7rem)}
+  body.cinema-showreel .cinema-hud-right .cinema-meta,body.cinema-showreel .cinema-meta{display:none}
+  body.cinema-showreel .cinema-bottom{gap:10px;flex-wrap:wrap}
+  body.cinema-showreel .cinema-controls{gap:6px}
+  body.cinema-showreel .cinema-controls button{padding:0 10px;font-size:.68rem}
+  body.cinema-showreel .cinema-hint{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
