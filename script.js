@@ -312,3 +312,26 @@ if(startPresentation)startPresentation.addEventListener('click',()=>showSlide(1)
     slide.appendChild(marker);
   });
 })();
+
+
+/* Reliable slide navigation: Enter + click on slide background */
+(function restoreDirectSlideNavigation(){
+  const typingSelector='input,textarea,select,[contenteditable="true"]';
+  document.addEventListener('keydown',event=>{
+    if(event.key!=='Enter') return;
+    const target=event.target;
+    if(target?.closest?.(typingSelector)) return;
+    // Keep Enter's normal behavior for buttons, links and other controls.
+    if(target?.closest?.('button,a,[role="button"],summary')) return;
+    event.preventDefault();
+    if(typeof window.showSlide==='function') window.showSlide(currentSlide+1);
+  },true);
+
+  document.querySelector('main')?.addEventListener('click',event=>{
+    const target=event.target;
+    if(target?.closest?.('button,a,input,textarea,select,[role="button"],.card,.diagram-card,.extra-info,.quiz,.interactive-lab,.predict-game')) return;
+    const active=target?.closest?.('.slide');
+    if(!active || !active.classList.contains('active-slide')) return;
+    if(typeof window.showSlide==='function') window.showSlide(currentSlide+1);
+  });
+})();
